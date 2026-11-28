@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DSY Sathi — Direct Second Year Engineering Cutoffs, Maharashtra</title>
+    <meta
+      name="description"
+      content="Find every DSY / DSE engineering college in Maharashtra with real CAP round cutoffs. Enter your diploma percentage and category to see which colleges you can get."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+      <span class="blob b4"></span>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav" id="nav">
+      <a class="brand" href="#top" aria-label="DSY Sathi home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M7 9.5 16 4l9 5.5v13L16 28l-9-5.5v-13Z" stroke="currentColor" stroke-width="1.6" />
+            <path d="M11 12.5h6.2a3.3 3.3 0 0 1 0 6.6H11V12.5Z" fill="currentColor" opacity=".85" />
+            <path d="M11 21h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">DSY <em>Sathi</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="#predictor">Predictor</a>
+        <a href="#cutoffs">Cutoff explorer</a>
+        <a href="#colleges">Colleges</a>
+        <a href="#guide">Admission guide</a>
+      </nav>
+      <div class="nav-right">
+        <span class="data-pill"><i></i> CAP 2025-26</span>
+        <a class="btn btn-ghost nav-cta" href="#predictor">Check my chances</a>
+        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="wrap">
+          <div class="hero-badge reveal">
+            <span class="dot"></span> Diploma → Direct Second Year B.E. / B.Tech
+            <span class="sep">•</span> Maharashtra
+          </div>
+          <h1 class="reveal" data-delay="1">
+            Find the engineering college<br />
+            <span class="grad">your diploma deserves.</span>
+          </h1>
+          <p class="hero-sub reveal" data-delay="2">
+            Every DSY / DSE college in Maharashtra — government, aided, unaided and university
+            departments — with real CAP round cutoffs for every branch and category. Enter your
+            percentage, see exactly where you stand.
+          </p>
+
+          <div class="hero-actions reveal" data-delay="3">
+            <form class="hero-search" id="heroSearch" autocomplete="off" role="search">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="1.7" />
+                <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+              <input
+                id="heroInput"
+                type="search"
+                placeholder="Search college, city or branch — e.g. COEP, Pune, Computer"
+                aria-label="Search colleges"
+              />
+              <button type="submit" class="btn btn-primary">Search</button>
+              <div class="suggest" id="heroSuggest" hidden></div>
+            </form>
+            <a class="btn btn-glass" href="#predictor">Predict with my %</a>
+          </div>
+
+          <div class="hero-stats" id="heroStats" aria-label="Data coverage"></div>
+
+          <div class="ticker" aria-hidden="true">
+            <div class="ticker-track" id="ticker"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PREDICTOR -->
+      <section class="section" id="predictor">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">College predictor</span>
+            <h2>Tell us your diploma marks.<br />We’ll show you the colleges.</h2>
+            <p>
+              Built on the official State CET Cell cutoff lists. Pick your category and gender — the
+              predictor checks ladies seats, open seats and your reserved seats automatically.
+            </p>
+          </div>
+
+          <div class="predict-layout">
+            <form class="panel predict-form reveal" id="predictorForm">
+              <div class="field">
+                <label for="pPctNum">Diploma percentage</label>
+                <div class="pct-row">
+                  <input
+                    id="pPctNum"
+                    class="pct-input"
+                    type="number"
+                    min="35"
+                    max="100"
+                    step="0.01"
+                    value="78"
+                    inputmode="decimal"
+                  />
+                  <span class="pct-unit">%</span>
+                </div>
+                <input id="pPct" class="range" type="range" min="35" max="100" step="0.01" value="78" />
+                <div class="range-scale"><span>35%</span><span>67%</span><span>100%</span></div>
+              </div>
+
+              <div class="field">
+                <label for="pCat">Category</label>
+                <div class="select-wrap">
+                  <select id="pCat"></select>
+                </div>
+              </div>
+
+              <div class="field two">
+                <div>
+                  <label>Seat type</label>
+                  <div class="seg" id="pGender" role="group" aria-label="Gender">
+                    <button type="button" class="seg-btn is-on" data-value="M">General</button>
+                    <button type="button" class="seg-btn" data-value="F">Ladies</button>
+                  </div>
+                </div>
+                <div>
+                  <label for="pRound">Cutoff basis</label>
+                  <div class="select-wrap">
+                    <select id="pRound"></select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="pDistrict">Preferred district</label>
+                <div class="select-wrap">
+                  <select id="pDistrict"></select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Branch</label>
+                <div class="chips" id="pGroups"></div>
+              </div>
+
+              <div class="field">
+                <label>College type</label>
+                <div class="chips" id="pTypes"></div>
+              </div>
+
+              <div class="form-foot">
+                <button type="button" class="btn btn-ghost" id="pReset">Reset</button>
+                <span class="form-note">Cutoffs are from the official CAP lists — always verify on the CET Cell site.</span>
+              </div>
+            </form>
+
+            <div class="predict-results">
+              <div class="results-head reveal">
+                <div>
+                  <h3>Your college list</h3>
+                  <p id="predMeta" class="muted">—</p>
+                </div>
+                <div class="legend" id="predLegend"></div>
+              </div>
+              <div id="predResults" class="result-list" aria-live="polite"></div>
+              <button class="btn btn-glass more-btn" id="predMore" hidden>Show more colleges</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUTOFF EXPLORER -->
+      <section class="section alt" id="cutoffs">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Cutoff explorer</span>
+            <h2>Every cutoff, every round,<br />every category.</h2>
+            <p>
+              Compare CAP Round I and II cutoffs across three admission years — 2025-26, 2024-25 and
+              2023-24. Switch the category to see the exact closing percentage for your seat type.
+            </p>
+          </div>
+
+          <div class="toolbar reveal">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="1.7" />
+                <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+              <input id="eSearch" type="search" placeholder="Search college, branch or code…" />
+            </div>
+            <div class="select-wrap sm"><select id="eCat" aria-label="Category"></select></div>
+            <div class="select-wrap sm"><select id="eDistrict" aria-label="District"></select></div>
+            <div class="select-wrap sm"><select id="eType" aria-label="College type"></select></div>
+            <div class="select-wrap sm"><select id="eSort" aria-label="Sort"></select></div>
+            <div class="chips sm" id="eGroups"></div>
+          </div>
+          <div class="year-bar reveal">
+            <span class="year-label">Admission year</span>
+            <div class="chips sm" id="eYears"></div>
+            <span class="year-hint">Trend compares the same round with the previous year</span>
+          </div>
+
+          <div class="table-card reveal">
+            <div class="table-scroll">
+              <table class="cutoff-table">
+                <thead>
+                  <tr id="eHead"></tr>
+                </thead>
+                <tbody id="eTableBody"></tbody>
+              </table>
+            </div>
+            <div class="table-foot">
+              <span id="eCount" class="muted">—</span>
+              <div class="pager" id="ePager"></div>
+            </div>
+          </div>
+          <p class="fineprint reveal" id="eNote">
+            Cells show the closing percentage and merit number of the last admitted candidate in that
+            category. “—” means no seat was filled in that category for that round.
+          </p>
+        </div>
+      </section>
+
+      <!-- COLLEGES -->
+      <section class="section" id="colleges">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">College directory</span>
+            <h2>358 colleges. One shortlist.</h2>
+            <p>Filter by district and type, then open any college to see every branch and category.</p>
+          </div>
+
+          <div class="toolbar reveal">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="1.7" />
+                <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+              <input id="cSearch" type="search" placeholder="Search by college name or code…" />
+            </div>
+            <div class="select-wrap sm"><select id="cDistrict" aria-label="District"></select></div>
+            <div class="chips sm" id="cTypes"></div>
+          </div>
+
+          <div class="college-grid" id="cGrid"></div>
+          <div class="center-row">
+            <button class="btn btn-glass more-btn" id="cMore" hidden>Load more colleges</button>
+          </div>
+          <p class="fineprint reveal" id="cCount"></p>
+        </div>
+      </section>
+
+      <!-- GUIDE -->
+      <section class="section alt" id="guide">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Admission guide</span>
+            <h2>Direct Second Year,<br />explained without the noise.</h2>
+            <p>
+              Everything a diploma student needs to know before filling the CAP option form — in plain
+              language.
+            </p>
+          </div>
+
+          <div class="guide-grid">
+            <div class="guide-steps reveal">
+              <article class="step-card">
+                <span class="step-no">01</span>
+                <h4>Check eligibility</h4>
+                <p>
+                  Passed a 10+3 diploma in engineering / technology from MSBTE or an equivalent board
+                  with at least 45% marks (40% for reserved categories), or a B.Sc. degree with
+                  mathematics. Your diploma branch decides which degree branches you can join.
+                </p>
+              </article>
+              <article class="step-card">
+                <span class="step-no">02</span>
+                <h4>No entrance exam</h4>
+                <p>
+                  DSY admission is merit-based on your diploma marks — there is no separate CET for
+                  lateral entry. The State CET Cell runs a single centralised CAP process for almost
+                  all engineering colleges in Maharashtra.
+                </p>
+              </article>
+              <article class="step-card">
+                <span class="step-no">03</span>
+                <h4>Register &amp; verify</h4>
+                <p>
+                  Register on the DSE portal, pay the fee and complete document verification at a
+                  facilitation centre. Your merit number is generated from your diploma percentage
+                  after verification.
+                </p>
+              </article>
+              <article class="step-card">
+                <span class="step-no">04</span>
+                <h4>Fill the option form</h4>
+                <p>
+                  Add as many college + branch combinations as you genuinely want, best first. More
+                  options = more chances. Freeze, then accept the allotted seat in the round and report
+                  to the institute with original documents.
+                </p>
+              </article>
+              <article class="step-card">
+                <span class="step-no">05</span>
+                <h4>Play the rounds</h4>
+                <p>
+                  CAP I usually closes at the highest cutoffs, CAP II opens up as students move, and
+                  CAP III / institute-level rounds often go noticeably lower. If you are borderline,
+                  waiting for a later round can pay off.
+                </p>
+              </article>
+              <article class="step-card">
+                <span class="step-no">06</span>
+                <h4>Report on time</h4>
+                <p>
+                  Once allotted, confirm the seat and report within the given window with originals.
+                  Missing the deadline cancels the allotment and you drop back into the next round.
+                </p>
+              </article>
+            </div>
+
+            <aside class="guide-side reveal">
+              <div class="side-card">
+                <h4>Documents to keep ready</h4>
+                <ul class="tick-list">
+                  <li>Diploma marksheets &amp; passing certificate</li>
+                  <li>SSC / 10th certificate (date of birth)</li>
+                  <li>Domicile / Maharashtra residence proof</li>
+                  <li>Caste certificate + validity (if reserved)</li>
+                  <li>Non-creamy layer certificate (OBC / SEBC / VJ-NT)</li>
+                  <li>EWS eligibility certificate (if applicable)</li>
+                  <li>Transfer certificate &amp; migration</li>
+                  <li>Aadhaar card and recent photographs</li>
+                </ul>
+              </div>
+              <div class="side-card accent">
+                <h4>Official links</h4>
+                <a class="link-row" href="https://dse2025.mahacet.org.in/dse25/" target="_blank" rel="noopener">
+                  <span>DSE 2025-26 portal<small>Registration, merit list, CAP rounds</small></span>
+                  <span class="arr">↗</span>
+                </a>
+                <a class="link-row" href="https://cetcell.mahacet.org/" target="_blank" rel="noopener">
+                  <span>State CET Cell<small>Notifications &amp; schedules</small></span>
+                  <span class="arr">↗</span>
+                </a>
+                <a class="link-row" href="https://www.msbte.org.in/" target="_blank" rel="noopener">
+                  <span>MSBTE<small>Diploma results, marksheets</small></span>
+                  <span class="arr">↗</span>
+                </a>
+                <a class="link-row" href="https://www.dtemaharashtra.gov.in/" target="_blank" rel="noopener">
+                  <span>DTE Maharashtra<small>Institute &amp; seat information</small></span>
+                  <span class="arr">↗</span>
+                </a>
+              </div>
+              <div class="side-card warn">
+                <h4>How this site reads cutoffs</h4>
+                <p>
+                  A cutoff is the percentage of the <em>last</em> candidate admitted in a category.
+                  Clearing it in a previous year does not guarantee a seat this year — treat it as a
+                  strong signal, not a promise.
+                </p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="faq reveal">
+            <h3>Quick answers</h3>
+            <details>
+              <summary>What percentage do I need for a top DSY college?</summary>
+              <p>
+                For the most sought-after institutes (COEP, VJTI, SPIT, PICT, DJ Sanghvi and similar),
+                open-category closing percentages in CAP I have been in the high 80s to mid 90s.
+                Reserved and ladies seats close lower. Use the predictor with your own category — the
+                number moves a lot between categories.
+              </p>
+            </details>
+            <details>
+              <summary>Is CAP Round III cut off lower than Round I?</summary>
+              <p>
+                Usually yes. Seats left after the first two rounds are typically in less preferred
+                colleges or branches, so closing percentages drop. That is why borderline candidates
+                often get a better college by staying in the process through Round III.
+              </p>
+            </details>
+            <details>
+              <summary>Can I change my branch in direct second year?</summary>
+              <p>
+                You are admitted to the second year of a degree branch, so the degree branch you pick
+                is your branch. You can choose a branch different from your diploma only where the
+                institute and AICTE norms allow it — check the information brochure before filling
+                options.
+              </p>
+            </details>
+            <details>
+              <summary>Does distance from home matter for allotment?</summary>
+              <p>
+                No. Allotment is purely by merit, category and the order of options you fill. Use the
+                district filter here only to shortlist colleges you would actually join.
+              </p>
+            </details>
+            <details>
+              <summary>Where does the data on this site come from?</summary>
+              <p>
+                Directly from the provisional cutoff PDFs published by the State Common Entrance Test
+                Cell, Maharashtra for AY 2025-26, AY 2024-25 and AY 2023-24. Percentages and merit
+                numbers are extracted exactly as published. See the note at the bottom of this page.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div>
+          <div class="brand small">
+            <span class="brand-mark">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M7 9.5 16 4l9 5.5v13L16 28l-9-5.5v-13Z" stroke="currentColor" stroke-width="1.6" />
+                <path d="M11 12.5h6.2a3.3 3.3 0 0 1 0 6.6H11V12.5Z" fill="currentColor" opacity=".85" />
+              </svg>
+            </span>
+            <span class="brand-text">DSY <em>Sathi</em></span>
+          </div>
+          <p class="muted small-note">
+            An independent, student-built guide for Direct Second Year engineering admissions in
+            Maharashtra. Not affiliated with the State CET Cell, DTE or MSBTE.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#predictor">Predictor</a>
+          <a href="#cutoffs">Cutoffs</a>
+          <a href="#colleges">Colleges</a>
+          <a href="#guide">Guide</a>
+        </div>
+      </div>
+      <div class="wrap">
+        <p class="disclaimer" id="dataNote"></p>
+      </div>
+    </footer>
+
+    <div class="modal" id="modal" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" data-close aria-label="Close">✕</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

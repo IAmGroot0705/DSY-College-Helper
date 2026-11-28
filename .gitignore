@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+site/node_modules/
+
+# Build output
+dist/
+site/dist/
+
+# Environment / credentials — never commit these
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+*.p12
+
+# Scratch downloads: raw PDFs and saved web pages (large / not ours to redistribute)
+data/raw/*.pdf
+data/raw/*.html
+
+# Freebuff / editor / OS noise
+.freebuff/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temp files
+*.log
+npm-debug.log*
+yarn-error.log*
+bun-debug.log*
+*.tmp
+.cache/
